@@ -1,9 +1,10 @@
-// Generator stron podglądu w Assets/ — bez kart/pudełek, otwarta galeria z płynnymi animacjami,
-// przełącznikiem tła całej strony i selektorem rozmiaru z pobieraniem SVG/PNG.
+// Generator stron podglądu zasobów (index.html, pages/): bez kart i pudełek, otwarta galeria z płynnymi
+// animacjami, przełącznikiem tła całej strony, selektorem rozmiaru z pobieraniem SVG/PNG i stroną tapet.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { C } from "./monorise.mjs";
-import { products, variants } from "./products.mjs";
+import { products, themes, variants } from "./products.mjs";
+import { wallpapers } from "./wallpapers.mjs";
 
 const CSS = `
 @view-transition{navigation:auto}
@@ -185,6 +186,18 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
 }
 .export-select option{background:#0d1020;color:#fff}
 
+/* ── Tapety: siatka podglądów 16:9 z pobieraniem pełnego JPG ── */
+.walls{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.wall{display:flex;flex-direction:column;gap:10px}
+.wall a.shot{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line-hi);aspect-ratio:16/9;background:rgba(128,128,160,.08)}
+.wall img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
+.wall a.shot:hover img{transform:scale(1.03)}
+.wall .cap{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:13px}
+.wall .cap span{color:var(--muted)}
+.wall .cap a{color:var(--fg);text-decoration:none;font-weight:600}
+.wall .cap a:hover{text-decoration:underline}
+.thumbs img.wthumb{width:64px;height:36px;object-fit:cover;border-radius:6px;border:1px solid var(--line-hi)}
+
 /* ── Animacje wejścia ── */
 @keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .anim{opacity:0;animation:riseIn .5s var(--ease) forwards;animation-delay:calc(var(--i,0) * 45ms)}
@@ -283,7 +296,7 @@ async function downloadAsset(src, sizeStr, baseName){
   img.src=cleanSrc+'?t='+Date.now();
 }
 
-// Przeładuj / wygeneruj ikony jednym przyciskiem
+// Przeładuj / wygeneruj zasoby jednym przyciskiem
 const IS_LOCAL=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
 async function regenerateAssets(btn){
   if(!IS_LOCAL) return;
@@ -349,6 +362,7 @@ function layout({ title, active, depth, subtabs = "", body }) {
     ["monorise", "Monorise", `${root}pages/monorise.html`],
     ["suite", "Portal & Toolbox", `${root}pages/suite.html`],
     ["products", "Produkty", `${root}pages/products.html`],
+    ["wallpapers", "Tapety", `${root}pages/wallpapers.html`],
   ]
     .map(([id, label, href]) => `<a class="tab${active === id ? " active" : ""}" href="${href}">${label}</a>`)
     .join("");
@@ -378,7 +392,7 @@ function layout({ title, active, depth, subtabs = "", body }) {
         <button type="button" data-surface="grid" onclick="setSurface('grid')">Siatka</button>
       </div>
       <button id="regen-btn" class="btn" type="button" onclick="regenerateAssets(this)" title="Skrót: R">
-        <span class="spin">↻</span><span>Przeładuj ikony</span>
+        <span class="spin">↻</span><span>Przeładuj zasoby</span>
       </button>
       <script>if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname))document.getElementById('regen-btn').style.display='none';</script>
     </div>
@@ -534,6 +548,16 @@ export function generatePages(assetsRoot) {
                 ${products.map((pr) => `<img src="./icons/products/${pr.slug}/${pr.slug}-brand.svg" width="28" height="28" alt="${pr.name}">`).join("")}
               </div>
               <div class="meta"><strong>Wszystkie produkty (zestawienie)</strong><span>Porównanie całego pakietu w motywach Brand, Mono, Moonlight, Amethyst, Emerald, Ruby i Gold.</span></div>
+              <span class="arrow">→</span>
+            </a>
+            <a class="nav-row anim" style="--i:4" href="./pages/wallpapers.html">
+              <div class="thumbs">
+                ${Object.keys(wallpapers)
+                  .slice(0, 3)
+                  .map((t) => `<img class="wthumb" src="./wallpapers/previews/${t}.jpg" alt="">`)
+                  .join("")}
+              </div>
+              <div class="meta"><strong>Tapety</strong><span>Dolina z księżycem w każdym motywie: ${Object.keys(wallpapers).length} tapet 2560×1435 do tła aplikacji.</span></div>
               <span class="arrow">→</span>
             </a>
           </div>
@@ -733,5 +757,42 @@ export function generatePages(assetsRoot) {
     );
   }
 
-  return 4 + products.length;
+  // 5. Podstrona: Tapety
+  const wallCards = Object.entries(wallpapers)
+    .map(([theme, spec], idx) => {
+      const label = themes[theme]?.label ?? theme;
+      const origin =
+        spec.origin === "recolor"
+          ? `z ${themes[spec.from]?.label ?? spec.from}: odcień ${spec.hue}°`
+          : "oryginał";
+      return `
+      <div class="wall anim" style="--i:${idx + 1}">
+        <a class="shot" href="../wallpapers/${theme}.jpg" target="_blank" rel="noopener"><img src="../wallpapers/previews/${theme}.jpg" alt="Tapeta ${label}" loading="lazy" width="960" height="538"></a>
+        <div class="cap"><strong>${label}</strong><span>${origin}</span><a href="../wallpapers/${theme}.jpg" download>↓ JPG</a></div>
+      </div>`;
+    })
+    .join("");
+  write(
+    "pages/wallpapers.html",
+    layout({
+      title: "Tapety",
+      active: "wallpapers",
+      depth: 1,
+      body: `
+        <div class="hero anim" style="--i:0">
+          <div>
+            <div class="eyebrow">Tła aplikacji</div>
+            <h1>Tapety</h1>
+            <p class="lead">Tło aplikacji Monorise w każdym motywie (<code>@monorise-team/ui</code>, <code>AppBackdrop</code>). Nowe motywy liczy generator ze zdjęcia Moonlight.</p>
+          </div>
+        </div>
+
+        <section class="section">
+          <div class="walls">${wallCards}</div>
+        </section>
+      `,
+    }),
+  );
+
+  return 5 + products.length;
 }
