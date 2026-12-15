@@ -65,19 +65,20 @@ Pod tym blokiem w `AGENTS.md` trzymaj tylko zasady repozytorium i linki; szczeg�
 
 <!-- END:monorise-shared -->
 
-## Czym jest MonoriseIcons
+## Czym jest MonoriseAssets
 
-Jedno źródło ikon i znaków Monorise oraz produktów (AvenMail, FynraFinance, HiraHR, KivoTasks, TimoTime): generatory SVG w `generators/`, wynik w `icons/` (SVG, PNG i `icons/manifest.json`), strony podglądu `index.html` i `pages/` publikowane na https://monorise-team.github.io/MonoriseIcons/. Repozytorium nie ma produkcji: gałąź integracyjna to `main`.
+Jedno źródło zasobów graficznych Monorise: ikony i znaki Monorise oraz produktów (AvenMail, FynraFinance, HiraHR, KivoTasks, TimoTime) w `icons/`, tapety motywów w `wallpapers/`, wkrótce banery i inne obrazy. Generatory w `generators/`, wynik z manifestami w katalogach zasobów, strony podglądu `index.html` i `pages/`. Podgląd: https://monorise-team.github.io/monorise-assets/ (publikuje go repozytorium `monorise-team.github.io` skryptem `scripts/site.mjs`). Repozytorium nie ma produkcji: gałąź integracyjna to `main`.
 
 ## Zasady
 
-1. **Zmieniasz generatory, nie wynik.** Pliki w `icons/`, `pages/` i `index.html` powstają z `generators/*.mjs` (`pnpm generate`, PNG przez `pnpm build`). Workflow `icons.yml` dopisuje przebudowane pliki do pull requestu commitem automatu i po scaleniu publikuje podgląd.
+1. **Zmieniasz generatory, nie wynik.** Pliki w `icons/`, `wallpapers/` (poza oryginałami mono, moonlight, amethyst i emerald), `pages/` i `index.html` powstają z `generators/*.mjs` (`pnpm generate`, PNG przez `pnpm build`). Workflow `assets.yml` dopisuje przebudowane pliki do pull requestu commitem automatu.
 2. **Domyślny motyw produktu** jest w `defaultThemes` w `generators/products.mjs`. Z niego biorą się kolory wariantu `brand` i motyw aplikacji w `@monorise-team/tokens` (przez `icons/manifest.json`).
-3. **Manifest jest umową z innymi repozytoriami.** `icons/manifest.json` czyta synchronizacja ikon w MonoriseShared. Nowe pola dopisuj, a zmianę istniejących albo ścieżek plików rób z podniesieniem `schema` i zmianą w MonoriseShared.
-4. **Nowy motyw kolorystyczny** to też motyw interfejsu: kolory i tapeta w `@monorise-team/tokens` i `@monorise-team/ui` (MonoriseShared), osobne zgłoszenie.
-5. PNG renderuje CI (`scripts/png.mjs`, `@resvg/resvg-js`) tylko dla znaków bez tekstu. Baner z napisem zależy od czcionek, więc zostaje w SVG.
+3. **Manifesty są umową z innymi repozytoriami.** `icons/manifest.json` i `wallpapers/manifest.json` czyta synchronizacja zasobów w MonoriseShared (MonoriseWebsite czyta `icons/manifest.json`). Nowe pola dopisuj, a zmianę istniejących albo ścieżek plików rób z podniesieniem `schema` i zmianą w MonoriseShared.
+4. **Nowy motyw kolorystyczny** to kolory w `themes` (`generators/products.mjs`), parametry tapety w `wallpapers` (`generators/wallpapers.mjs`; `scripts/check.mjs` pilnuje, żeby każdy motyw miał tapetę) i motyw interfejsu w `@monorise-team/tokens` (MonoriseShared, osobne zgłoszenie).
+5. **Nowy rodzaj zasobów** (np. `banners/`): własny generator, `manifest.json` ze `schema`, strona podglądu, wpis w `scripts/check.mjs` i `scripts/site.mjs` oraz w synchronizacji zasobów MonoriseShared.
+6. PNG renderuje CI (`scripts/png.mjs`, `@resvg/resvg-js`) tylko dla znaków bez tekstu. Baner z napisem zależy od czcionek, więc zostaje w SVG. Tapety liczy `sharp`.
 
 ## Polecenia
 
-- `pnpm install`, potem `pnpm dev`: podgląd na http://127.0.0.1:4173 z przyciskiem „Przeładuj ikony” (przebudowuje SVG i strony).
-- `pnpm generate`: SVG, manifest i strony; `pnpm build`: do tego PNG i sprawdzenie manifestu; `pnpm check`: sam manifest.
+- `pnpm install`, potem `pnpm dev`: podgląd na http://127.0.0.1:4173 z przyciskiem „Przeładuj zasoby” (przebudowuje SVG, tapety i strony).
+- `pnpm generate`: SVG, tapety, manifesty i strony; `pnpm build`: do tego PNG i sprawdzenie manifestów; `pnpm check`: same manifesty; `pnpm site`: strona podglądu w `_site/`.

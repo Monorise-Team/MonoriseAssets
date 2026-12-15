@@ -1,0 +1,70 @@
+{
+  "$comment": "Wygenerowane przez generators/wallpapers.mjs (pnpm generate). Czyta je synchronizacja zasobów w MonoriseShared: nowe pola dopisuj, zmiana istniejących albo ścieżek wymaga podniesienia schema.",
+  "schema": 1,
+  "size": {
+    "width": 2560,
+    "height": 1435
+  },
+  "wallpapers": {
+    "mono": {
+      "label": "Mono",
+      "file": "mono.jpg",
+      "preview": "previews/mono.jpg",
+      "width": 2560,
+      "height": 1435,
+      "origin": "original"
+    },
+    "moonlight": {
+      "label": "Moonlight",
+      "file": "moonlight.jpg",
+      "preview": "previews/moonlight.jpg",
+      "width": 2560,
+      "height": 1435,
+      "origin": "original"
+    },
+    "amethyst": {
+      "label": "Amethyst",
+      "file": "amethyst.jpg",
+      "preview": "previews/amethyst.jpg",
+      "width": 2560,
+      "height": 1435,
+      "origin": "original"
+    },
+    "emerald": {
+      "label": "Emerald",
+      "file": "emerald.jpg",
+      "preview": "previews/emerald.jpg",
+      "width": 2560,
+      "height": 1435,
+      "origin": "original"
+    },
+    "ruby": {
+      "label": "Ruby",
+      "file": "ruby.jpg",
+      "preview": "previews/ruby.jpg",
+      "width": 2560,
+      "height": 1435,
+      "origin": "recolor",
+      "recolor": {
+        "from": "moonlight",
+        "hue": 347,
+        "saturation": 0.78,
+        "value": 0.9
+      }
+    },
+    "gold": {
+      "label": "Gold",
+      "file": "gold.jpg",
+      "preview": "previews/gold.jpg",
+      "width": 2560,
+      "height": 1435,
+      "origin": "recolor",
+      "recolor": {
+        "from": "moonlight",
+        "hue": 38,
+        "saturation": 0.8,
+        "value": 0.92
+      }
+    }
+  }
+}
