@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Lekki serwer podglądu Assets/ z przyciskiem „↻ Przeładuj loga” (POST /api/regenerate).
+// Lekki serwer podglądu Assets/ z przyciskiem „↻ Przeładuj ikony” (POST /api/regenerate).
 // Uruchom: node server.mjs   →   http://localhost:4173
 import { execFile } from "node:child_process";
 import { createReadStream, existsSync, statSync } from "node:fs";

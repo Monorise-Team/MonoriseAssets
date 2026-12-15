@@ -1,5 +1,5 @@
-// Generator logotypów pakietu produktów Monorise (AvenMail, TimoTime, KivoTasks, HiraHR, FynraFinance)
-// w 5 wariantach kolorystycznych: brand, mono, moonlight, amethyst, emerald.
+// Generator ikon pakietu produktów Monorise (AvenMail, TimoTime, KivoTasks, HiraHR, FynraFinance)
+// w 7 wariantach kolorystycznych: brand (domyślny motyw produktu), mono, moonlight, amethyst, emerald, ruby, gold.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
@@ -12,13 +12,17 @@ export const themes = {
   gold: { label: "Gold", l1: "#fef9c3", l2: "#fde047", m: "#c2410c", d: "#f59e0b", dd: "#451a03" },
 };
 
-export const brand = {
-  avenmail: themes.moonlight,
-  timotime: themes.gold,
-  kivotasks: themes.ruby,
-  hirahr: themes.amethyst,
-  fynrafinance: themes.emerald,
+// Domyślny motyw każdego produktu: kolory wariantu „brand” i motyw aplikacji, dopóki użytkownik nie wybierze innego
+// (@monorise-team/tokens bierze go z icons/manifest.json). Zmiana tutaj zmienia oba.
+export const defaultThemes = {
+  avenmail: "moonlight",
+  timotime: "gold",
+  kivotasks: "ruby",
+  hirahr: "amethyst",
+  fynrafinance: "emerald",
 };
+
+export const brand = Object.fromEntries(Object.entries(defaultThemes).map(([slug, theme]) => [slug, themes[theme]]));
 
 export const products = [
   { slug: "avenmail", name: "AvenMail", letter: "A", symbol: "mail", desc: "Poczta i komunikacja firmowa" },
@@ -111,7 +115,7 @@ function productIcon({ id, letter, symbol, c }) {
 }
 
 export function generateProducts(assetsRoot) {
-  const dir = join(assetsRoot, "logos/products");
+  const dir = join(assetsRoot, "icons/products");
   rmSync(dir, { recursive: true, force: true });
   let count = 0;
   for (const pr of products) {

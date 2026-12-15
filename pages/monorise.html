@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Monorise | Monorise Assets</title>
-  <link rel="icon" type="image/svg+xml" href="../logos/monorise/monorise.svg">
+  <link rel="icon" type="image/svg+xml" href="../icons/monorise/monorise.svg">
   <style>
 @view-transition{navigation:auto}
 :root{
@@ -235,7 +235,7 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
   <header class="topbar">
     <div class="topbar-in">
       <a class="brand" href="../index.html">
-        <img src="../logos/monorise/monorise.svg" alt="Monorise">
+        <img src="../icons/monorise/monorise.svg" alt="Monorise">
         <span>Monorise Assets</span>
       </a>
       <nav class="tabs"><a class="tab" href="../index.html">Start</a><a class="tab active" href="../pages/monorise.html">Monorise</a><a class="tab" href="../pages/suite.html">Portal & Toolbox</a><a class="tab" href="../pages/products.html">Produkty</a></nav>
@@ -246,8 +246,9 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
         <button type="button" data-surface="grid" onclick="setSurface('grid')">Siatka</button>
       </div>
       <button id="regen-btn" class="btn" type="button" onclick="regenerateAssets(this)" title="Skrót: R">
-        <span class="spin">↻</span><span>Przeładuj loga</span>
+        <span class="spin">↻</span><span>Przeładuj ikony</span>
       </button>
+      <script>if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname))document.getElementById('regen-btn').style.display='none';</script>
     </div>
   </header>
   
@@ -264,24 +265,24 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
           <div class="sec-head"><h2>Warianty znaku</h2></div>
           <div class="gallery">
             
-<div class="item anim" style="--i:1" onclick="openZoom('../logos/monorise/monorise.svg','monorise.svg')">
-  <img src="../logos/monorise/monorise.svg" width="164" height="164" alt="monorise.svg">
+<div class="item anim" style="--i:1" onclick="openZoom('../icons/monorise/monorise.svg','monorise.svg')">
+  <img src="../icons/monorise/monorise.svg" width="164" height="164" alt="monorise.svg">
   <div class="cap">
     <span>monorise.svg</span>
     <span class="dl">Pobierz</span>
   </div>
 </div>
             
-<div class="item anim" style="--i:2" onclick="openZoom('../logos/monorise/monorise-light.svg','monorise-light.svg')">
-  <img src="../logos/monorise/monorise-light.svg" width="164" height="164" alt="monorise-light.svg">
+<div class="item anim" style="--i:2" onclick="openZoom('../icons/monorise/monorise-light.svg','monorise-light.svg')">
+  <img src="../icons/monorise/monorise-light.svg" width="164" height="164" alt="monorise-light.svg">
   <div class="cap">
     <span>monorise-light.svg</span>
     <span class="dl">Pobierz</span>
   </div>
 </div>
             
-<div class="item anim" style="--i:3" onclick="openZoom('../logos/monorise/monorise-mark.svg','monorise-mark.svg')">
-  <img src="../logos/monorise/monorise-mark.svg" width="164" height="164" alt="monorise-mark.svg">
+<div class="item anim" style="--i:3" onclick="openZoom('../icons/monorise/monorise-mark.svg','monorise-mark.svg')">
+  <img src="../icons/monorise/monorise-mark.svg" width="164" height="164" alt="monorise-mark.svg">
   <div class="cap">
     <span>monorise-mark.svg</span>
     <span class="dl">Pobierz</span>
@@ -297,7 +298,7 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
   <div class="left">
     <label for="mr-file">Szybki eksport:</label>
     <select id="mr-file" class="export-select">
-      <option value="../logos/monorise/monorise.svg">Monorise (ciemny)</option><option value="../logos/monorise/monorise-light.svg">Monorise (jasny)</option><option value="../logos/monorise/monorise-mark.svg">Monorise (sam znak)</option>
+      <option value="../icons/monorise/monorise.svg">Monorise (ciemny)</option><option value="../icons/monorise/monorise-light.svg">Monorise (jasny)</option><option value="../icons/monorise/monorise-mark.svg">Monorise (sam znak)</option>
     </select>
     <select id="mr-size" class="export-select">
       <option value="svg">SVG (wektor)</option>
@@ -317,12 +318,12 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
           <div class="sec-head"><h2>Banery</h2></div>
           <div class="banners">
             <div class="banner-row anim" style="--i:2">
-              <img src="../logos/monorise/monorise-wordmark.svg" alt="Monorise Team dark">
-              <a class="btn" href="../logos/monorise/monorise-wordmark.svg" download>↓ SVG (dark)</a>
+              <img src="../icons/monorise/monorise-wordmark.svg" alt="Monorise Team dark">
+              <a class="btn" href="../icons/monorise/monorise-wordmark.svg" download>↓ SVG (dark)</a>
             </div>
             <div class="banner-row anim" style="--i:3">
-              <img src="../logos/monorise/monorise-wordmark-light.svg" alt="Monorise Team light">
-              <a class="btn" href="../logos/monorise/monorise-wordmark-light.svg" download>↓ SVG (light)</a>
+              <img src="../icons/monorise/monorise-wordmark-light.svg" alt="Monorise Team light">
+              <a class="btn" href="../icons/monorise/monorise-wordmark-light.svg" download>↓ SVG (light)</a>
             </div>
           </div>
         </section>
@@ -410,8 +411,10 @@ async function downloadAsset(src, sizeStr, baseName){
   img.src=cleanSrc+'?t='+Date.now();
 }
 
-// Przeładuj / wygeneruj loga jednym przyciskiem
+// Przeładuj / wygeneruj ikony jednym przyciskiem
+const IS_LOCAL=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
 async function regenerateAssets(btn){
+  if(!IS_LOCAL) return;
   btn.disabled=true;btn.classList.add('loading');
   try{
     if(location.protocol==='http:'||location.protocol==='https:'){

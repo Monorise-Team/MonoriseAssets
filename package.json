@@ -1,9 +1,19 @@
 {
-  "name": "monorise-assets",
+  "name": "monorise-icons",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@11.5.0",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "generate": "node generate.mjs",
+    "png": "node scripts/png.mjs",
+    "build": "node generate.mjs && node scripts/png.mjs && node scripts/check.mjs --png",
+    "check": "node scripts/check.mjs",
     "dev": "node server.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2"
   }
 }

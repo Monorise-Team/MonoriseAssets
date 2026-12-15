@@ -283,8 +283,10 @@ async function downloadAsset(src, sizeStr, baseName){
   img.src=cleanSrc+'?t='+Date.now();
 }
 
-// Przeładuj / wygeneruj loga jednym przyciskiem
+// Przeładuj / wygeneruj ikony jednym przyciskiem
+const IS_LOCAL=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
 async function regenerateAssets(btn){
+  if(!IS_LOCAL) return;
   btn.disabled=true;btn.classList.add('loading');
   try{
     if(location.protocol==='http:'||location.protocol==='https:'){
@@ -357,7 +359,7 @@ function layout({ title, active, depth, subtabs = "", body }) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${title} | Monorise Assets</title>
-  <link rel="icon" type="image/svg+xml" href="${root}logos/monorise/monorise.svg">
+  <link rel="icon" type="image/svg+xml" href="${root}icons/monorise/monorise.svg">
   <style>${CSS}</style>
 </head>
 <body data-surface="dark">
@@ -365,7 +367,7 @@ function layout({ title, active, depth, subtabs = "", body }) {
   <header class="topbar">
     <div class="topbar-in">
       <a class="brand" href="${root}index.html">
-        <img src="${root}logos/monorise/monorise.svg" alt="Monorise">
+        <img src="${root}icons/monorise/monorise.svg" alt="Monorise">
         <span>Monorise Assets</span>
       </a>
       <nav class="tabs">${nav}</nav>
@@ -376,8 +378,9 @@ function layout({ title, active, depth, subtabs = "", body }) {
         <button type="button" data-surface="grid" onclick="setSurface('grid')">Siatka</button>
       </div>
       <button id="regen-btn" class="btn" type="button" onclick="regenerateAssets(this)" title="Skrót: R">
-        <span class="spin">↻</span><span>Przeładuj loga</span>
+        <span class="spin">↻</span><span>Przeładuj ikony</span>
       </button>
+      <script>if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname))document.getElementById('regen-btn').style.display='none';</script>
     </div>
   </header>
   ${subtabs ? `<div class="subbar"><div class="subtabs">${subtabs}</div></div>` : ""}
@@ -455,7 +458,7 @@ const productSubtabs = (depth, current) => {
   const each = products
     .map(
       (pr) =>
-        `<a class="subtab${current === pr.slug ? " active" : ""}" href="${root}pages/products/${pr.slug}.html"><img src="${root}logos/products/${pr.slug}/${pr.slug}-brand.svg" alt="">${pr.name}</a>`,
+        `<a class="subtab${current === pr.slug ? " active" : ""}" href="${root}pages/products/${pr.slug}.html"><img src="${root}icons/products/${pr.slug}/${pr.slug}-brand.svg" alt="">${pr.name}</a>`,
     )
     .join("");
   return all + each;
@@ -476,12 +479,12 @@ export function generatePages(assetsRoot) {
       (pr, idx) => `
     <a class="nav-row anim" style="--i:${idx + 4}" href="./pages/products/${pr.slug}.html">
       <div class="thumbs">
-        <img src="./logos/products/${pr.slug}/${pr.slug}-brand.svg" width="48" height="48" alt="${pr.name}">
-        <img src="./logos/products/${pr.slug}/${pr.slug}-moonlight.svg" width="28" height="28" alt="">
-        <img src="./logos/products/${pr.slug}/${pr.slug}-amethyst.svg" width="28" height="28" alt="">
-        <img src="./logos/products/${pr.slug}/${pr.slug}-emerald.svg" width="28" height="28" alt="">
-        <img src="./logos/products/${pr.slug}/${pr.slug}-ruby.svg" width="26" height="26" alt="">
-        <img src="./logos/products/${pr.slug}/${pr.slug}-gold.svg" width="26" height="26" alt="">
+        <img src="./icons/products/${pr.slug}/${pr.slug}-brand.svg" width="48" height="48" alt="${pr.name}">
+        <img src="./icons/products/${pr.slug}/${pr.slug}-moonlight.svg" width="28" height="28" alt="">
+        <img src="./icons/products/${pr.slug}/${pr.slug}-amethyst.svg" width="28" height="28" alt="">
+        <img src="./icons/products/${pr.slug}/${pr.slug}-emerald.svg" width="28" height="28" alt="">
+        <img src="./icons/products/${pr.slug}/${pr.slug}-ruby.svg" width="26" height="26" alt="">
+        <img src="./icons/products/${pr.slug}/${pr.slug}-gold.svg" width="26" height="26" alt="">
       </div>
       <div class="meta">
         <strong>${pr.name}</strong>
@@ -512,23 +515,23 @@ export function generatePages(assetsRoot) {
           <div class="nav-list">
             <a class="nav-row anim" style="--i:1" href="./pages/monorise.html">
               <div class="thumbs">
-                <img src="./logos/monorise/monorise.svg" width="52" height="52" alt="Monorise">
-                <img src="./logos/monorise/monorise-light.svg" width="38" height="38" alt="">
+                <img src="./icons/monorise/monorise.svg" width="52" height="52" alt="Monorise">
+                <img src="./icons/monorise/monorise-light.svg" width="38" height="38" alt="">
               </div>
               <div class="meta"><strong>Monorise</strong><span>Oficjalne M (wersja A, Sunrise Slits), wariant jasny, sam znak i banery TEAM.</span></div>
               <span class="arrow">→</span>
             </a>
             <a class="nav-row anim" style="--i:2" href="./pages/suite.html">
               <div class="thumbs">
-                <img src="./logos/monorise/monorise-portal.svg" width="52" height="52" alt="Portal">
-                <img src="./logos/monorise/monorise-toolbox.svg" width="52" height="52" alt="Toolbox">
+                <img src="./icons/monorise/monorise-portal.svg" width="52" height="52" alt="Portal">
+                <img src="./icons/monorise/monorise-toolbox.svg" width="52" height="52" alt="Toolbox">
               </div>
               <div class="meta"><strong>Portal &amp; Toolbox</strong><span>MonorisePortal (P) i MonoriseToolbox (T): ciemne, jasne, mark i eksport.</span></div>
               <span class="arrow">→</span>
             </a>
             <a class="nav-row anim" style="--i:3" href="./pages/products.html">
               <div class="thumbs">
-                ${products.map((pr) => `<img src="./logos/products/${pr.slug}/${pr.slug}-brand.svg" width="28" height="28" alt="${pr.name}">`).join("")}
+                ${products.map((pr) => `<img src="./icons/products/${pr.slug}/${pr.slug}-brand.svg" width="28" height="28" alt="${pr.name}">`).join("")}
               </div>
               <div class="meta"><strong>Wszystkie produkty (zestawienie)</strong><span>Porównanie całego pakietu w motywach Brand, Mono, Moonlight, Amethyst, Emerald, Ruby i Gold.</span></div>
               <span class="arrow">→</span>
@@ -563,18 +566,18 @@ export function generatePages(assetsRoot) {
         <section class="section">
           <div class="sec-head"><h2>Warianty znaku</h2></div>
           <div class="gallery">
-            ${specimen("../logos/monorise/monorise.svg", "monorise.svg", { size: 164, i: 1 })}
-            ${specimen("../logos/monorise/monorise-light.svg", "monorise-light.svg", { size: 164, i: 2 })}
-            ${specimen("../logos/monorise/monorise-mark.svg", "monorise-mark.svg", { size: 164, i: 3 })}
+            ${specimen("../icons/monorise/monorise.svg", "monorise.svg", { size: 164, i: 1 })}
+            ${specimen("../icons/monorise/monorise-light.svg", "monorise-light.svg", { size: 164, i: 2 })}
+            ${specimen("../icons/monorise/monorise-mark.svg", "monorise-mark.svg", { size: 164, i: 3 })}
           </div>
         </section>
 
         <section class="section">
           <div class="sec-head"><h2>Eksport</h2></div>
           ${exportBar("mr", [
-            ["../logos/monorise/monorise.svg", "Monorise (ciemny)"],
-            ["../logos/monorise/monorise-light.svg", "Monorise (jasny)"],
-            ["../logos/monorise/monorise-mark.svg", "Monorise (sam znak)"],
+            ["../icons/monorise/monorise.svg", "Monorise (ciemny)"],
+            ["../icons/monorise/monorise-light.svg", "Monorise (jasny)"],
+            ["../icons/monorise/monorise-mark.svg", "Monorise (sam znak)"],
           ])}
         </section>
 
@@ -582,12 +585,12 @@ export function generatePages(assetsRoot) {
           <div class="sec-head"><h2>Banery</h2></div>
           <div class="banners">
             <div class="banner-row anim" style="--i:2">
-              <img src="../logos/monorise/monorise-wordmark.svg" alt="Monorise Team dark">
-              <a class="btn" href="../logos/monorise/monorise-wordmark.svg" download>↓ SVG (dark)</a>
+              <img src="../icons/monorise/monorise-wordmark.svg" alt="Monorise Team dark">
+              <a class="btn" href="../icons/monorise/monorise-wordmark.svg" download>↓ SVG (dark)</a>
             </div>
             <div class="banner-row anim" style="--i:3">
-              <img src="../logos/monorise/monorise-wordmark-light.svg" alt="Monorise Team light">
-              <a class="btn" href="../logos/monorise/monorise-wordmark-light.svg" download>↓ SVG (light)</a>
+              <img src="../icons/monorise/monorise-wordmark-light.svg" alt="Monorise Team light">
+              <a class="btn" href="../icons/monorise/monorise-wordmark-light.svg" download>↓ SVG (light)</a>
             </div>
           </div>
         </section>
@@ -614,37 +617,37 @@ export function generatePages(assetsRoot) {
         <section class="section">
           <div class="sec-head"><h2>Ciemne kafle</h2></div>
           <div class="gallery">
-            ${specimen("../logos/monorise/monorise.svg", "Monorise", { size: 156, i: 1 })}
-            ${specimen("../logos/monorise/monorise-portal.svg", "monorise-portal.svg", { size: 156, i: 2 })}
-            ${specimen("../logos/monorise/monorise-toolbox.svg", "monorise-toolbox.svg", { size: 156, i: 3 })}
+            ${specimen("../icons/monorise/monorise.svg", "Monorise", { size: 156, i: 1 })}
+            ${specimen("../icons/monorise/monorise-portal.svg", "monorise-portal.svg", { size: 156, i: 2 })}
+            ${specimen("../icons/monorise/monorise-toolbox.svg", "monorise-toolbox.svg", { size: 156, i: 3 })}
           </div>
         </section>
 
         <section class="section">
           <div class="sec-head"><h2>Jasne kafle</h2></div>
           <div class="gallery">
-            ${specimen("../logos/monorise/monorise-light.svg", "Monorise", { size: 156, i: 1 })}
-            ${specimen("../logos/monorise/monorise-portal-light.svg", "monorise-portal-light.svg", { size: 156, i: 2 })}
-            ${specimen("../logos/monorise/monorise-toolbox-light.svg", "monorise-toolbox-light.svg", { size: 156, i: 3 })}
+            ${specimen("../icons/monorise/monorise-light.svg", "Monorise", { size: 156, i: 1 })}
+            ${specimen("../icons/monorise/monorise-portal-light.svg", "monorise-portal-light.svg", { size: 156, i: 2 })}
+            ${specimen("../icons/monorise/monorise-toolbox-light.svg", "monorise-toolbox-light.svg", { size: 156, i: 3 })}
           </div>
         </section>
 
         <section class="section">
           <div class="sec-head"><h2>Bez kafla (mark)</h2></div>
           <div class="gallery">
-            ${specimen("../logos/monorise/monorise-mark.svg", "monorise-mark.svg", { size: 148, i: 1 })}
-            ${specimen("../logos/monorise/monorise-portal-mark.svg", "monorise-portal-mark.svg", { size: 148, i: 2 })}
-            ${specimen("../logos/monorise/monorise-toolbox-mark.svg", "monorise-toolbox-mark.svg", { size: 148, i: 3 })}
+            ${specimen("../icons/monorise/monorise-mark.svg", "monorise-mark.svg", { size: 148, i: 1 })}
+            ${specimen("../icons/monorise/monorise-portal-mark.svg", "monorise-portal-mark.svg", { size: 148, i: 2 })}
+            ${specimen("../icons/monorise/monorise-toolbox-mark.svg", "monorise-toolbox-mark.svg", { size: 148, i: 3 })}
           </div>
         </section>
 
         <section class="section">
           <div class="sec-head"><h2>Eksport</h2></div>
           ${exportBar("st", [
-            ["../logos/monorise/monorise-portal.svg", "Portal (ciemny)"],
-            ["../logos/monorise/monorise-portal-light.svg", "Portal (jasny)"],
-            ["../logos/monorise/monorise-toolbox.svg", "Toolbox (ciemny)"],
-            ["../logos/monorise/monorise-toolbox-light.svg", "Toolbox (jasny)"],
+            ["../icons/monorise/monorise-portal.svg", "Portal (ciemny)"],
+            ["../icons/monorise/monorise-portal-light.svg", "Portal (jasny)"],
+            ["../icons/monorise/monorise-toolbox.svg", "Toolbox (ciemny)"],
+            ["../icons/monorise/monorise-toolbox-light.svg", "Toolbox (jasny)"],
           ])}
         </section>
       `,
@@ -662,7 +665,7 @@ export function generatePages(assetsRoot) {
             .map(
               (pr, pi) => `
             <a class="item anim" style="--i:${vi + pi}" href="./products/${pr.slug}.html">
-              <img src="../logos/products/${pr.slug}/${pr.slug}-${v}.svg" width="116" height="116" alt="${pr.name}">
+              <img src="../icons/products/${pr.slug}/${pr.slug}-${v}.svg" width="116" height="116" alt="${pr.name}">
               <div class="cap"><span>${pr.name}</span></div>
             </a>`,
             )
@@ -694,7 +697,7 @@ export function generatePages(assetsRoot) {
 
   // 5. Dedykowane podstrony pojedynczych produktów (zero kart!)
   for (const pr of products) {
-    const base = `../../logos/products/${pr.slug}/${pr.slug}`;
+    const base = `../../icons/products/${pr.slug}/${pr.slug}`;
     write(
       `pages/products/${pr.slug}.html`,
       layout({
