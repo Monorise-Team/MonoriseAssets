@@ -415,6 +415,7 @@ function layout({ title, active, depth, subtabs = "", body }) {
         <div class="controls">
           <select id="m-size" class="export-select" onchange="renderModalPreview()">
             <option value="svg">SVG (wektor)</option>
+            <option value="1024">PNG · 1024 px</option>
             <option value="512">PNG · 512 px</option>
             <option value="256">PNG · 256 px</option>
             <option value="128">PNG · 128 px</option>
@@ -455,6 +456,7 @@ const exportBar = (id, files) => `
     </select>
     <select id="${id}-size" class="export-select">
       <option value="svg">SVG (wektor)</option>
+      <option value="1024">PNG · 1024 px</option>
       <option value="512">PNG · 512 px</option>
       <option value="256">PNG · 256 px</option>
       <option value="128">PNG · 128 px</option>

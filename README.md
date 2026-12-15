@@ -13,7 +13,7 @@ Zasoby graficzne Monorise w jednym miejscu: ikony i znaki marki, tapety motywów
 | `generators/manifest.mjs` | `icons/manifest.json` dla innych repozytoriów |
 | `icons/products/<produkt>/<produkt>-<wariant>.svg` | Warianty: `brand` (domyślny motyw produktu), `mono`, `moonlight`, `amethyst`, `emerald`, `ruby`, `gold` |
 | `icons/monorise/*.svg` | Kafel ciemny i jasny, sam znak, baner `monorise-wordmark` |
-| `icons/png/**` | PNG 180 i 512 px dla wariantu `brand` produktów i kafli Monorise |
+| `icons/png/**` | PNG 180, 512 i 1024 px (ikona aplikacji na telefon i komputer) dla wariantu `brand` produktów i kafli Monorise |
 | `wallpapers/<motyw>.jpg` | Tapeta 2560×1435 dla każdego motywu, `wallpapers/previews/` (960 px) i `wallpapers/manifest.json` |
 | `scripts/site.mjs` | Składa stronę podglądu (`pnpm site` do `_site/`) |
 
