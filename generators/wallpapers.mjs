@@ -74,6 +74,69 @@ function recolor(data, { hue, saturation, value }) {
   return out;
 }
 
+// Wagi uśredniania obszaru dla jednej osi: piksel wyjściowy j obejmuje [j·n/m, (j+1)·n/m) pikseli wejściowych.
+// W jednostkach 1/m wszystko jest całkowite, więc wynik nie zależy od procesora (sharp.resize liczy SIMD
+// i na Macu daje inne bajty niż w CI na Linuksie).
+function areaWeights(n, m) {
+  const spans = [];
+  for (let j = 0; j < m; j++) {
+    const from = j * n;
+    const to = from + n;
+    const taps = [];
+    for (let i = Math.floor(from / m); i * m < to; i++) {
+      const overlap = Math.min(to, (i + 1) * m) - Math.max(from, i * m);
+      if (overlap > 0) taps.push([i, overlap]);
+    }
+    spans.push(taps);
+  }
+  return spans;
+}
+
+// Zmniejsza obraz RGB uśrednianiem obszaru na liczbach całkowitych (deterministycznie na każdej platformie).
+function downscale(data, width, height, outWidth) {
+  const outHeight = Math.round((height * outWidth) / width);
+  const xs = areaWeights(width, outWidth);
+  const ys = areaWeights(height, outHeight);
+  const rows = new Float64Array(height * outWidth * 3);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < outWidth; x++) {
+      let r = 0;
+      let g = 0;
+      let b = 0;
+      for (const [i, w] of xs[x]) {
+        const k = (y * width + i) * 3;
+        r += data[k] * w;
+        g += data[k + 1] * w;
+        b += data[k + 2] * w;
+      }
+      const o = (y * outWidth + x) * 3;
+      rows[o] = r;
+      rows[o + 1] = g;
+      rows[o + 2] = b;
+    }
+  }
+  const total = width * height;
+  const out = Buffer.alloc(outWidth * outHeight * 3);
+  for (let y = 0; y < outHeight; y++) {
+    for (let x = 0; x < outWidth; x++) {
+      let r = 0;
+      let g = 0;
+      let b = 0;
+      for (const [j, w] of ys[y]) {
+        const k = (j * outWidth + x) * 3;
+        r += rows[k] * w;
+        g += rows[k + 1] * w;
+        b += rows[k + 2] * w;
+      }
+      const o = (y * outWidth + x) * 3;
+      out[o] = Math.floor((2 * r + total) / (2 * total));
+      out[o + 1] = Math.floor((2 * g + total) / (2 * total));
+      out[o + 2] = Math.floor((2 * b + total) / (2 * total));
+    }
+  }
+  return { data: out, width: outWidth, height: outHeight };
+}
+
 export async function generateWallpapers(assetsRoot) {
   const dir = join(assetsRoot, "wallpapers");
   const previews = join(dir, "previews");
@@ -97,11 +160,17 @@ export async function generateWallpapers(assetsRoot) {
           .toBuffer(),
       );
     }
-    const meta = await sharp(file).metadata();
+    const { data: full, info: meta } = await sharp(readFileSync(file))
+      .removeAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
     size ??= { width: meta.width, height: meta.height };
+    const small = downscale(full, meta.width, meta.height, PREVIEW_WIDTH);
     writeFileSync(
       join(previews, `${theme}.jpg`),
-      await sharp(file).resize({ width: PREVIEW_WIDTH }).jpeg(PREVIEW_JPEG).toBuffer(),
+      await sharp(small.data, { raw: { width: small.width, height: small.height, channels: 3 } })
+        .jpeg(PREVIEW_JPEG)
+        .toBuffer(),
     );
     const { origin, ...params } = spec;
     entries[theme] = {
