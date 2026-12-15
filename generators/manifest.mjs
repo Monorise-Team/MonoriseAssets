@@ -3,7 +3,7 @@
 // więc nowe pola dopisuj, a istniejących nie zmieniaj bez podniesienia `schema`.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { defaultThemes, products, themes, variants } from "./products.mjs";
+import { brand, defaultThemes, products, themes, variants } from "./products.mjs";
 
 /**
  * Rozmiary PNG w pikselach: 180 (ikona na ekranie iPhone'a), 512 (aplikacje, obrazy podglądu), 1024 (ikona aplikacji
@@ -26,6 +26,10 @@ export function pngTargets() {
   for (const pr of products) {
     const base = `products/${pr.slug}/${pr.slug}-brand`;
     for (const size of pngSizes) targets.push({ svg: `${base}.svg`, png: `png/${base}-${size}.png`, size });
+    for (const name of ["app", "app-foreground"]) {
+      const app = `products/${pr.slug}/${pr.slug}-${name}`;
+      targets.push({ svg: `${app}.svg`, png: `png/${app}-1024.png`, size: 1024 });
+    }
   }
   for (const mark of marks) {
     for (const suffix of ["", "-light"]) {
@@ -53,6 +57,15 @@ export function buildManifest() {
       defaultTheme: defaultThemes[pr.slug],
       icons: Object.fromEntries(variants.map((v) => [v, `products/${pr.slug}/${pr.slug}-${v}.svg`])),
       png: png(`products/${pr.slug}/${pr.slug}-brand`),
+      app: {
+        backgroundColor: brand[pr.slug].dd,
+        icon: `products/${pr.slug}/${pr.slug}-app.svg`,
+        foreground: `products/${pr.slug}/${pr.slug}-app-foreground.svg`,
+        png: {
+          icon: `png/products/${pr.slug}/${pr.slug}-app-1024.png`,
+          foreground: `png/products/${pr.slug}/${pr.slug}-app-foreground-1024.png`,
+        },
+      },
     })),
     marks: marks.map((mark) => ({
       slug: mark.slug,

@@ -85,7 +85,12 @@ const symbols = {
 function productIcon({ id, letter, symbol, c }) {
   return `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="${id}">
-  <defs>
+${productIconBody({ id, letter, symbol, c })}
+</svg>`;
+}
+
+function productIconBody({ id, letter, symbol, c }) {
+  return `  <defs>
     <linearGradient id="${id}-back" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="${c.l2}"/><stop offset="1" stop-color="${c.m}"/>
     </linearGradient>
@@ -110,7 +115,25 @@ function productIcon({ id, letter, symbol, c }) {
     <rect x="8" y="34" width="60" height="60" rx="14" fill="url(#${id}-plate)"/>
   </g>
   <rect x="8.8" y="34.8" width="58.4" height="58.4" rx="13.2" fill="url(#${id}-shine)"/>
-  <path d="${letters[letter]}" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="${letters[letter]}" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+
+// Ikona aplikacji na telefon. App Store nie przyjmuje przezroczystości, a Android składa ikonę z tła i pierwszego
+// planu przyciętego maską, więc są dwa pliki: `app` (pełny kwadrat w kolorze `dd` motywu, ikona na 80% szerokości)
+// i `app-foreground` (przezroczysty, ikona na 52% w bezpiecznej strefie maski Androida).
+export const appIcon = { scale: 0.8, foregroundScale: 0.52 };
+
+function scaled(body, scale) {
+  const offset = Number(((128 * (1 - scale)) / 2).toFixed(2));
+  return `  <g transform="translate(${offset} ${offset}) scale(${scale})">\n${body}\n  </g>`;
+}
+
+function productAppIcon({ id, letter, symbol, c, foreground }) {
+  const body = productIconBody({ id, letter, symbol, c });
+  const background = foreground ? "" : `  <rect width="128" height="128" fill="${c.dd}"/>\n`;
+  return `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="${id}">
+${background}${scaled(body, foreground ? appIcon.foregroundScale : appIcon.scale)}
 </svg>`;
 }
 
@@ -124,6 +147,12 @@ export function generateProducts(assetsRoot) {
       const p = join(dir, pr.slug, `${pr.slug}-${v}.svg`);
       mkdirSync(dirname(p), { recursive: true });
       writeFileSync(p, productIcon({ id: `${pr.slug}-${v}`, letter: pr.letter, symbol: pr.symbol, c }).trim() + "\n");
+      count++;
+    }
+    for (const foreground of [false, true]) {
+      const name = foreground ? `${pr.slug}-app-foreground` : `${pr.slug}-app`;
+      const icon = productAppIcon({ id: name, letter: pr.letter, symbol: pr.symbol, c: brand[pr.slug], foreground });
+      writeFileSync(join(dir, pr.slug, `${name}.svg`), icon.trim() + "\n");
       count++;
     }
   }

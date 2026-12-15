@@ -12,8 +12,9 @@ Zasoby graficzne Monorise w jednym miejscu: ikony i znaki marki, tapety motywów
 | `generators/pages.mjs` | Strony podglądu: `index.html` i `pages/` |
 | `generators/manifest.mjs` | `icons/manifest.json` dla innych repozytoriów |
 | `icons/products/<produkt>/<produkt>-<wariant>.svg` | Warianty: `brand` (domyślny motyw produktu), `mono`, `moonlight`, `amethyst`, `emerald`, `ruby`, `gold` |
+| `icons/products/<produkt>/<produkt>-app.svg`, `-app-foreground.svg` | Ikona aplikacji na telefon: pełny kwadrat w kolorze `dd` motywu (iOS) i przezroczysty pierwszy plan adaptacyjnej ikony Androida; w manifeście pole `app` z PNG 1024 px i `backgroundColor` |
 | `icons/monorise/*.svg` | Kafel ciemny i jasny, sam znak, baner `monorise-wordmark` |
-| `icons/png/**` | PNG 180, 512 i 1024 px (ikona aplikacji na telefon i komputer) dla wariantu `brand` produktów i kafli Monorise |
+| `icons/png/**` | PNG 180, 512 i 1024 px dla wariantu `brand` produktów i kafli Monorise oraz PNG 1024 px ikon aplikacji |
 | `wallpapers/<motyw>.jpg` | Tapeta 2560×1435 dla każdego motywu, `wallpapers/previews/` (960 px) i `wallpapers/manifest.json` |
 | `scripts/site.mjs` | Składa stronę podglądu (`pnpm site` do `_site/`) |
 
