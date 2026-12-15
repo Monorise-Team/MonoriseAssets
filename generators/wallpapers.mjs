@@ -17,9 +17,11 @@ export const wallpapers = {
   gold: { origin: "recolor", from: "moonlight", hue: 38, saturation: 0.8, value: 0.92 },
 };
 
-const JPEG = { quality: 86, progressive: true, mozjpeg: true };
+// Zwykły koder libjpeg-turbo (całkowite DCT) zamiast trybu mozjpeg: jego trellis liczy na liczbach
+// zmiennoprzecinkowych i daje inne bajty na Macu (ARM) i w CI (x86), więc CI dopisywałby różnice.
+const JPEG = { quality: 86, progressive: true, optimiseCoding: true, mozjpeg: false };
 const PREVIEW_WIDTH = 960;
-const PREVIEW_JPEG = { quality: 78, progressive: true, mozjpeg: true };
+const PREVIEW_JPEG = { quality: 78, progressive: true, optimiseCoding: true, mozjpeg: false };
 
 // HSV jak w matplotlib (h, s, v w 0..1), żeby wynik zgadzał się z pierwszymi tapetami ruby i gold.
 function recolor(data, { hue, saturation, value }) {
