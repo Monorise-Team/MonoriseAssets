@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Produkty | Monorise Assets</title>
-  <link rel="icon" type="image/svg+xml" href="../logos/monorise/monorise.svg">
+  <link rel="icon" type="image/svg+xml" href="../icons/monorise/monorise.svg">
   <style>
 @view-transition{navigation:auto}
 :root{
@@ -235,7 +235,7 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
   <header class="topbar">
     <div class="topbar-in">
       <a class="brand" href="../index.html">
-        <img src="../logos/monorise/monorise.svg" alt="Monorise">
+        <img src="../icons/monorise/monorise.svg" alt="Monorise">
         <span>Monorise Assets</span>
       </a>
       <nav class="tabs"><a class="tab" href="../index.html">Start</a><a class="tab" href="../pages/monorise.html">Monorise</a><a class="tab" href="../pages/suite.html">Portal & Toolbox</a><a class="tab active" href="../pages/products.html">Produkty</a></nav>
@@ -246,11 +246,12 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
         <button type="button" data-surface="grid" onclick="setSurface('grid')">Siatka</button>
       </div>
       <button id="regen-btn" class="btn" type="button" onclick="regenerateAssets(this)" title="Skrót: R">
-        <span class="spin">↻</span><span>Przeładuj loga</span>
+        <span class="spin">↻</span><span>Przeładuj ikony</span>
       </button>
+      <script>if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname))document.getElementById('regen-btn').style.display='none';</script>
     </div>
   </header>
-  <div class="subbar"><div class="subtabs"><a class="subtab active" href="../pages/products.html">Wszystkie</a><a class="subtab" href="../pages/products/avenmail.html"><img src="../logos/products/avenmail/avenmail-brand.svg" alt="">AvenMail</a><a class="subtab" href="../pages/products/fynrafinance.html"><img src="../logos/products/fynrafinance/fynrafinance-brand.svg" alt="">FynraFinance</a><a class="subtab" href="../pages/products/hirahr.html"><img src="../logos/products/hirahr/hirahr-brand.svg" alt="">HiraHR</a><a class="subtab" href="../pages/products/kivotasks.html"><img src="../logos/products/kivotasks/kivotasks-brand.svg" alt="">KivoTasks</a><a class="subtab" href="../pages/products/timotime.html"><img src="../logos/products/timotime/timotime-brand.svg" alt="">TimoTime</a></div></div>
+  <div class="subbar"><div class="subtabs"><a class="subtab active" href="../pages/products.html">Wszystkie</a><a class="subtab" href="../pages/products/avenmail.html"><img src="../icons/products/avenmail/avenmail-brand.svg" alt="">AvenMail</a><a class="subtab" href="../pages/products/fynrafinance.html"><img src="../icons/products/fynrafinance/fynrafinance-brand.svg" alt="">FynraFinance</a><a class="subtab" href="../pages/products/hirahr.html"><img src="../icons/products/hirahr/hirahr-brand.svg" alt="">HiraHR</a><a class="subtab" href="../pages/products/kivotasks.html"><img src="../icons/products/kivotasks/kivotasks-brand.svg" alt="">KivoTasks</a><a class="subtab" href="../pages/products/timotime.html"><img src="../icons/products/timotime/timotime-brand.svg" alt="">TimoTime</a></div></div>
   <main>
         <div class="hero anim" style="--i:0">
           <div>
@@ -265,23 +266,23 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
         <div class="gallery">
           
             <a class="item anim" style="--i:0" href="./products/avenmail.html">
-              <img src="../logos/products/avenmail/avenmail-brand.svg" width="116" height="116" alt="AvenMail">
+              <img src="../icons/products/avenmail/avenmail-brand.svg" width="116" height="116" alt="AvenMail">
               <div class="cap"><span>AvenMail</span></div>
             </a>
             <a class="item anim" style="--i:1" href="./products/fynrafinance.html">
-              <img src="../logos/products/fynrafinance/fynrafinance-brand.svg" width="116" height="116" alt="FynraFinance">
+              <img src="../icons/products/fynrafinance/fynrafinance-brand.svg" width="116" height="116" alt="FynraFinance">
               <div class="cap"><span>FynraFinance</span></div>
             </a>
             <a class="item anim" style="--i:2" href="./products/hirahr.html">
-              <img src="../logos/products/hirahr/hirahr-brand.svg" width="116" height="116" alt="HiraHR">
+              <img src="../icons/products/hirahr/hirahr-brand.svg" width="116" height="116" alt="HiraHR">
               <div class="cap"><span>HiraHR</span></div>
             </a>
             <a class="item anim" style="--i:3" href="./products/kivotasks.html">
-              <img src="../logos/products/kivotasks/kivotasks-brand.svg" width="116" height="116" alt="KivoTasks">
+              <img src="../icons/products/kivotasks/kivotasks-brand.svg" width="116" height="116" alt="KivoTasks">
               <div class="cap"><span>KivoTasks</span></div>
             </a>
             <a class="item anim" style="--i:4" href="./products/timotime.html">
-              <img src="../logos/products/timotime/timotime-brand.svg" width="116" height="116" alt="TimoTime">
+              <img src="../icons/products/timotime/timotime-brand.svg" width="116" height="116" alt="TimoTime">
               <div class="cap"><span>TimoTime</span></div>
             </a>
         </div>
@@ -291,23 +292,23 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
         <div class="gallery">
           
             <a class="item anim" style="--i:1" href="./products/avenmail.html">
-              <img src="../logos/products/avenmail/avenmail-mono.svg" width="116" height="116" alt="AvenMail">
+              <img src="../icons/products/avenmail/avenmail-mono.svg" width="116" height="116" alt="AvenMail">
               <div class="cap"><span>AvenMail</span></div>
             </a>
             <a class="item anim" style="--i:2" href="./products/fynrafinance.html">
-              <img src="../logos/products/fynrafinance/fynrafinance-mono.svg" width="116" height="116" alt="FynraFinance">
+              <img src="../icons/products/fynrafinance/fynrafinance-mono.svg" width="116" height="116" alt="FynraFinance">
               <div class="cap"><span>FynraFinance</span></div>
             </a>
             <a class="item anim" style="--i:3" href="./products/hirahr.html">
-              <img src="../logos/products/hirahr/hirahr-mono.svg" width="116" height="116" alt="HiraHR">
+              <img src="../icons/products/hirahr/hirahr-mono.svg" width="116" height="116" alt="HiraHR">
               <div class="cap"><span>HiraHR</span></div>
             </a>
             <a class="item anim" style="--i:4" href="./products/kivotasks.html">
-              <img src="../logos/products/kivotasks/kivotasks-mono.svg" width="116" height="116" alt="KivoTasks">
+              <img src="../icons/products/kivotasks/kivotasks-mono.svg" width="116" height="116" alt="KivoTasks">
               <div class="cap"><span>KivoTasks</span></div>
             </a>
             <a class="item anim" style="--i:5" href="./products/timotime.html">
-              <img src="../logos/products/timotime/timotime-mono.svg" width="116" height="116" alt="TimoTime">
+              <img src="../icons/products/timotime/timotime-mono.svg" width="116" height="116" alt="TimoTime">
               <div class="cap"><span>TimoTime</span></div>
             </a>
         </div>
@@ -317,23 +318,23 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
         <div class="gallery">
           
             <a class="item anim" style="--i:2" href="./products/avenmail.html">
-              <img src="../logos/products/avenmail/avenmail-moonlight.svg" width="116" height="116" alt="AvenMail">
+              <img src="../icons/products/avenmail/avenmail-moonlight.svg" width="116" height="116" alt="AvenMail">
               <div class="cap"><span>AvenMail</span></div>
             </a>
             <a class="item anim" style="--i:3" href="./products/fynrafinance.html">
-              <img src="../logos/products/fynrafinance/fynrafinance-moonlight.svg" width="116" height="116" alt="FynraFinance">
+              <img src="../icons/products/fynrafinance/fynrafinance-moonlight.svg" width="116" height="116" alt="FynraFinance">
               <div class="cap"><span>FynraFinance</span></div>
             </a>
             <a class="item anim" style="--i:4" href="./products/hirahr.html">
-              <img src="../logos/products/hirahr/hirahr-moonlight.svg" width="116" height="116" alt="HiraHR">
+              <img src="../icons/products/hirahr/hirahr-moonlight.svg" width="116" height="116" alt="HiraHR">
               <div class="cap"><span>HiraHR</span></div>
             </a>
             <a class="item anim" style="--i:5" href="./products/kivotasks.html">
-              <img src="../logos/products/kivotasks/kivotasks-moonlight.svg" width="116" height="116" alt="KivoTasks">
+              <img src="../icons/products/kivotasks/kivotasks-moonlight.svg" width="116" height="116" alt="KivoTasks">
               <div class="cap"><span>KivoTasks</span></div>
             </a>
             <a class="item anim" style="--i:6" href="./products/timotime.html">
-              <img src="../logos/products/timotime/timotime-moonlight.svg" width="116" height="116" alt="TimoTime">
+              <img src="../icons/products/timotime/timotime-moonlight.svg" width="116" height="116" alt="TimoTime">
               <div class="cap"><span>TimoTime</span></div>
             </a>
         </div>
@@ -343,23 +344,23 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
         <div class="gallery">
           
             <a class="item anim" style="--i:3" href="./products/avenmail.html">
-              <img src="../logos/products/avenmail/avenmail-amethyst.svg" width="116" height="116" alt="AvenMail">
+              <img src="../icons/products/avenmail/avenmail-amethyst.svg" width="116" height="116" alt="AvenMail">
               <div class="cap"><span>AvenMail</span></div>
             </a>
             <a class="item anim" style="--i:4" href="./products/fynrafinance.html">
-              <img src="../logos/products/fynrafinance/fynrafinance-amethyst.svg" width="116" height="116" alt="FynraFinance">
+              <img src="../icons/products/fynrafinance/fynrafinance-amethyst.svg" width="116" height="116" alt="FynraFinance">
               <div class="cap"><span>FynraFinance</span></div>
             </a>
             <a class="item anim" style="--i:5" href="./products/hirahr.html">
-              <img src="../logos/products/hirahr/hirahr-amethyst.svg" width="116" height="116" alt="HiraHR">
+              <img src="../icons/products/hirahr/hirahr-amethyst.svg" width="116" height="116" alt="HiraHR">
               <div class="cap"><span>HiraHR</span></div>
             </a>
             <a class="item anim" style="--i:6" href="./products/kivotasks.html">
-              <img src="../logos/products/kivotasks/kivotasks-amethyst.svg" width="116" height="116" alt="KivoTasks">
+              <img src="../icons/products/kivotasks/kivotasks-amethyst.svg" width="116" height="116" alt="KivoTasks">
               <div class="cap"><span>KivoTasks</span></div>
             </a>
             <a class="item anim" style="--i:7" href="./products/timotime.html">
-              <img src="../logos/products/timotime/timotime-amethyst.svg" width="116" height="116" alt="TimoTime">
+              <img src="../icons/products/timotime/timotime-amethyst.svg" width="116" height="116" alt="TimoTime">
               <div class="cap"><span>TimoTime</span></div>
             </a>
         </div>
@@ -369,23 +370,23 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
         <div class="gallery">
           
             <a class="item anim" style="--i:4" href="./products/avenmail.html">
-              <img src="../logos/products/avenmail/avenmail-emerald.svg" width="116" height="116" alt="AvenMail">
+              <img src="../icons/products/avenmail/avenmail-emerald.svg" width="116" height="116" alt="AvenMail">
               <div class="cap"><span>AvenMail</span></div>
             </a>
             <a class="item anim" style="--i:5" href="./products/fynrafinance.html">
-              <img src="../logos/products/fynrafinance/fynrafinance-emerald.svg" width="116" height="116" alt="FynraFinance">
+              <img src="../icons/products/fynrafinance/fynrafinance-emerald.svg" width="116" height="116" alt="FynraFinance">
               <div class="cap"><span>FynraFinance</span></div>
             </a>
             <a class="item anim" style="--i:6" href="./products/hirahr.html">
-              <img src="../logos/products/hirahr/hirahr-emerald.svg" width="116" height="116" alt="HiraHR">
+              <img src="../icons/products/hirahr/hirahr-emerald.svg" width="116" height="116" alt="HiraHR">
               <div class="cap"><span>HiraHR</span></div>
             </a>
             <a class="item anim" style="--i:7" href="./products/kivotasks.html">
-              <img src="../logos/products/kivotasks/kivotasks-emerald.svg" width="116" height="116" alt="KivoTasks">
+              <img src="../icons/products/kivotasks/kivotasks-emerald.svg" width="116" height="116" alt="KivoTasks">
               <div class="cap"><span>KivoTasks</span></div>
             </a>
             <a class="item anim" style="--i:8" href="./products/timotime.html">
-              <img src="../logos/products/timotime/timotime-emerald.svg" width="116" height="116" alt="TimoTime">
+              <img src="../icons/products/timotime/timotime-emerald.svg" width="116" height="116" alt="TimoTime">
               <div class="cap"><span>TimoTime</span></div>
             </a>
         </div>
@@ -395,23 +396,23 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
         <div class="gallery">
           
             <a class="item anim" style="--i:5" href="./products/avenmail.html">
-              <img src="../logos/products/avenmail/avenmail-ruby.svg" width="116" height="116" alt="AvenMail">
+              <img src="../icons/products/avenmail/avenmail-ruby.svg" width="116" height="116" alt="AvenMail">
               <div class="cap"><span>AvenMail</span></div>
             </a>
             <a class="item anim" style="--i:6" href="./products/fynrafinance.html">
-              <img src="../logos/products/fynrafinance/fynrafinance-ruby.svg" width="116" height="116" alt="FynraFinance">
+              <img src="../icons/products/fynrafinance/fynrafinance-ruby.svg" width="116" height="116" alt="FynraFinance">
               <div class="cap"><span>FynraFinance</span></div>
             </a>
             <a class="item anim" style="--i:7" href="./products/hirahr.html">
-              <img src="../logos/products/hirahr/hirahr-ruby.svg" width="116" height="116" alt="HiraHR">
+              <img src="../icons/products/hirahr/hirahr-ruby.svg" width="116" height="116" alt="HiraHR">
               <div class="cap"><span>HiraHR</span></div>
             </a>
             <a class="item anim" style="--i:8" href="./products/kivotasks.html">
-              <img src="../logos/products/kivotasks/kivotasks-ruby.svg" width="116" height="116" alt="KivoTasks">
+              <img src="../icons/products/kivotasks/kivotasks-ruby.svg" width="116" height="116" alt="KivoTasks">
               <div class="cap"><span>KivoTasks</span></div>
             </a>
             <a class="item anim" style="--i:9" href="./products/timotime.html">
-              <img src="../logos/products/timotime/timotime-ruby.svg" width="116" height="116" alt="TimoTime">
+              <img src="../icons/products/timotime/timotime-ruby.svg" width="116" height="116" alt="TimoTime">
               <div class="cap"><span>TimoTime</span></div>
             </a>
         </div>
@@ -421,23 +422,23 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
         <div class="gallery">
           
             <a class="item anim" style="--i:6" href="./products/avenmail.html">
-              <img src="../logos/products/avenmail/avenmail-gold.svg" width="116" height="116" alt="AvenMail">
+              <img src="../icons/products/avenmail/avenmail-gold.svg" width="116" height="116" alt="AvenMail">
               <div class="cap"><span>AvenMail</span></div>
             </a>
             <a class="item anim" style="--i:7" href="./products/fynrafinance.html">
-              <img src="../logos/products/fynrafinance/fynrafinance-gold.svg" width="116" height="116" alt="FynraFinance">
+              <img src="../icons/products/fynrafinance/fynrafinance-gold.svg" width="116" height="116" alt="FynraFinance">
               <div class="cap"><span>FynraFinance</span></div>
             </a>
             <a class="item anim" style="--i:8" href="./products/hirahr.html">
-              <img src="../logos/products/hirahr/hirahr-gold.svg" width="116" height="116" alt="HiraHR">
+              <img src="../icons/products/hirahr/hirahr-gold.svg" width="116" height="116" alt="HiraHR">
               <div class="cap"><span>HiraHR</span></div>
             </a>
             <a class="item anim" style="--i:9" href="./products/kivotasks.html">
-              <img src="../logos/products/kivotasks/kivotasks-gold.svg" width="116" height="116" alt="KivoTasks">
+              <img src="../icons/products/kivotasks/kivotasks-gold.svg" width="116" height="116" alt="KivoTasks">
               <div class="cap"><span>KivoTasks</span></div>
             </a>
             <a class="item anim" style="--i:10" href="./products/timotime.html">
-              <img src="../logos/products/timotime/timotime-gold.svg" width="116" height="116" alt="TimoTime">
+              <img src="../icons/products/timotime/timotime-gold.svg" width="116" height="116" alt="TimoTime">
               <div class="cap"><span>TimoTime</span></div>
             </a>
         </div>
@@ -526,8 +527,10 @@ async function downloadAsset(src, sizeStr, baseName){
   img.src=cleanSrc+'?t='+Date.now();
 }
 
-// Przeładuj / wygeneruj loga jednym przyciskiem
+// Przeładuj / wygeneruj ikony jednym przyciskiem
+const IS_LOCAL=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
 async function regenerateAssets(btn){
+  if(!IS_LOCAL) return;
   btn.disabled=true;btn.classList.add('loading');
   try{
     if(location.protocol==='http:'||location.protocol==='https:'){

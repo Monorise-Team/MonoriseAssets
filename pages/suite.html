@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Portal & Toolbox | Monorise Assets</title>
-  <link rel="icon" type="image/svg+xml" href="../logos/monorise/monorise.svg">
+  <link rel="icon" type="image/svg+xml" href="../icons/monorise/monorise.svg">
   <style>
 @view-transition{navigation:auto}
 :root{
@@ -235,7 +235,7 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
   <header class="topbar">
     <div class="topbar-in">
       <a class="brand" href="../index.html">
-        <img src="../logos/monorise/monorise.svg" alt="Monorise">
+        <img src="../icons/monorise/monorise.svg" alt="Monorise">
         <span>Monorise Assets</span>
       </a>
       <nav class="tabs"><a class="tab" href="../index.html">Start</a><a class="tab" href="../pages/monorise.html">Monorise</a><a class="tab active" href="../pages/suite.html">Portal & Toolbox</a><a class="tab" href="../pages/products.html">Produkty</a></nav>
@@ -246,8 +246,9 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
         <button type="button" data-surface="grid" onclick="setSurface('grid')">Siatka</button>
       </div>
       <button id="regen-btn" class="btn" type="button" onclick="regenerateAssets(this)" title="Skrót: R">
-        <span class="spin">↻</span><span>Przeładuj loga</span>
+        <span class="spin">↻</span><span>Przeładuj ikony</span>
       </button>
+      <script>if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname))document.getElementById('regen-btn').style.display='none';</script>
     </div>
   </header>
   
@@ -264,24 +265,24 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
           <div class="sec-head"><h2>Ciemne kafle</h2></div>
           <div class="gallery">
             
-<div class="item anim" style="--i:1" onclick="openZoom('../logos/monorise/monorise.svg','Monorise')">
-  <img src="../logos/monorise/monorise.svg" width="156" height="156" alt="Monorise">
+<div class="item anim" style="--i:1" onclick="openZoom('../icons/monorise/monorise.svg','Monorise')">
+  <img src="../icons/monorise/monorise.svg" width="156" height="156" alt="Monorise">
   <div class="cap">
     <span>Monorise</span>
     <span class="dl">Pobierz</span>
   </div>
 </div>
             
-<div class="item anim" style="--i:2" onclick="openZoom('../logos/monorise/monorise-portal.svg','monorise-portal.svg')">
-  <img src="../logos/monorise/monorise-portal.svg" width="156" height="156" alt="monorise-portal.svg">
+<div class="item anim" style="--i:2" onclick="openZoom('../icons/monorise/monorise-portal.svg','monorise-portal.svg')">
+  <img src="../icons/monorise/monorise-portal.svg" width="156" height="156" alt="monorise-portal.svg">
   <div class="cap">
     <span>monorise-portal.svg</span>
     <span class="dl">Pobierz</span>
   </div>
 </div>
             
-<div class="item anim" style="--i:3" onclick="openZoom('../logos/monorise/monorise-toolbox.svg','monorise-toolbox.svg')">
-  <img src="../logos/monorise/monorise-toolbox.svg" width="156" height="156" alt="monorise-toolbox.svg">
+<div class="item anim" style="--i:3" onclick="openZoom('../icons/monorise/monorise-toolbox.svg','monorise-toolbox.svg')">
+  <img src="../icons/monorise/monorise-toolbox.svg" width="156" height="156" alt="monorise-toolbox.svg">
   <div class="cap">
     <span>monorise-toolbox.svg</span>
     <span class="dl">Pobierz</span>
@@ -294,24 +295,24 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
           <div class="sec-head"><h2>Jasne kafle</h2></div>
           <div class="gallery">
             
-<div class="item anim" style="--i:1" onclick="openZoom('../logos/monorise/monorise-light.svg','Monorise')">
-  <img src="../logos/monorise/monorise-light.svg" width="156" height="156" alt="Monorise">
+<div class="item anim" style="--i:1" onclick="openZoom('../icons/monorise/monorise-light.svg','Monorise')">
+  <img src="../icons/monorise/monorise-light.svg" width="156" height="156" alt="Monorise">
   <div class="cap">
     <span>Monorise</span>
     <span class="dl">Pobierz</span>
   </div>
 </div>
             
-<div class="item anim" style="--i:2" onclick="openZoom('../logos/monorise/monorise-portal-light.svg','monorise-portal-light.svg')">
-  <img src="../logos/monorise/monorise-portal-light.svg" width="156" height="156" alt="monorise-portal-light.svg">
+<div class="item anim" style="--i:2" onclick="openZoom('../icons/monorise/monorise-portal-light.svg','monorise-portal-light.svg')">
+  <img src="../icons/monorise/monorise-portal-light.svg" width="156" height="156" alt="monorise-portal-light.svg">
   <div class="cap">
     <span>monorise-portal-light.svg</span>
     <span class="dl">Pobierz</span>
   </div>
 </div>
             
-<div class="item anim" style="--i:3" onclick="openZoom('../logos/monorise/monorise-toolbox-light.svg','monorise-toolbox-light.svg')">
-  <img src="../logos/monorise/monorise-toolbox-light.svg" width="156" height="156" alt="monorise-toolbox-light.svg">
+<div class="item anim" style="--i:3" onclick="openZoom('../icons/monorise/monorise-toolbox-light.svg','monorise-toolbox-light.svg')">
+  <img src="../icons/monorise/monorise-toolbox-light.svg" width="156" height="156" alt="monorise-toolbox-light.svg">
   <div class="cap">
     <span>monorise-toolbox-light.svg</span>
     <span class="dl">Pobierz</span>
@@ -324,24 +325,24 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
           <div class="sec-head"><h2>Bez kafla (mark)</h2></div>
           <div class="gallery">
             
-<div class="item anim" style="--i:1" onclick="openZoom('../logos/monorise/monorise-mark.svg','monorise-mark.svg')">
-  <img src="../logos/monorise/monorise-mark.svg" width="148" height="148" alt="monorise-mark.svg">
+<div class="item anim" style="--i:1" onclick="openZoom('../icons/monorise/monorise-mark.svg','monorise-mark.svg')">
+  <img src="../icons/monorise/monorise-mark.svg" width="148" height="148" alt="monorise-mark.svg">
   <div class="cap">
     <span>monorise-mark.svg</span>
     <span class="dl">Pobierz</span>
   </div>
 </div>
             
-<div class="item anim" style="--i:2" onclick="openZoom('../logos/monorise/monorise-portal-mark.svg','monorise-portal-mark.svg')">
-  <img src="../logos/monorise/monorise-portal-mark.svg" width="148" height="148" alt="monorise-portal-mark.svg">
+<div class="item anim" style="--i:2" onclick="openZoom('../icons/monorise/monorise-portal-mark.svg','monorise-portal-mark.svg')">
+  <img src="../icons/monorise/monorise-portal-mark.svg" width="148" height="148" alt="monorise-portal-mark.svg">
   <div class="cap">
     <span>monorise-portal-mark.svg</span>
     <span class="dl">Pobierz</span>
   </div>
 </div>
             
-<div class="item anim" style="--i:3" onclick="openZoom('../logos/monorise/monorise-toolbox-mark.svg','monorise-toolbox-mark.svg')">
-  <img src="../logos/monorise/monorise-toolbox-mark.svg" width="148" height="148" alt="monorise-toolbox-mark.svg">
+<div class="item anim" style="--i:3" onclick="openZoom('../icons/monorise/monorise-toolbox-mark.svg','monorise-toolbox-mark.svg')">
+  <img src="../icons/monorise/monorise-toolbox-mark.svg" width="148" height="148" alt="monorise-toolbox-mark.svg">
   <div class="cap">
     <span>monorise-toolbox-mark.svg</span>
     <span class="dl">Pobierz</span>
@@ -357,7 +358,7 @@ h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035e
   <div class="left">
     <label for="st-file">Szybki eksport:</label>
     <select id="st-file" class="export-select">
-      <option value="../logos/monorise/monorise-portal.svg">Portal (ciemny)</option><option value="../logos/monorise/monorise-portal-light.svg">Portal (jasny)</option><option value="../logos/monorise/monorise-toolbox.svg">Toolbox (ciemny)</option><option value="../logos/monorise/monorise-toolbox-light.svg">Toolbox (jasny)</option>
+      <option value="../icons/monorise/monorise-portal.svg">Portal (ciemny)</option><option value="../icons/monorise/monorise-portal-light.svg">Portal (jasny)</option><option value="../icons/monorise/monorise-toolbox.svg">Toolbox (ciemny)</option><option value="../icons/monorise/monorise-toolbox-light.svg">Toolbox (jasny)</option>
     </select>
     <select id="st-size" class="export-select">
       <option value="svg">SVG (wektor)</option>
@@ -456,8 +457,10 @@ async function downloadAsset(src, sizeStr, baseName){
   img.src=cleanSrc+'?t='+Date.now();
 }
 
-// Przeładuj / wygeneruj loga jednym przyciskiem
+// Przeładuj / wygeneruj ikony jednym przyciskiem
+const IS_LOCAL=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
 async function regenerateAssets(btn){
+  if(!IS_LOCAL) return;
   btn.disabled=true;btn.classList.add('loading');
   try{
     if(location.protocol==='http:'||location.protocol==='https:'){

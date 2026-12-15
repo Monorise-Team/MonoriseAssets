@@ -236,7 +236,7 @@ export function banner(id, light = false) {
 }
 
 export function generateMonorise(assetsRoot) {
-  const dir = join(assetsRoot, "logos/monorise");
+  const dir = join(assetsRoot, "icons/monorise");
   rmSync(dir, { recursive: true, force: true });
   const write = (name, content) => {
     const p = join(dir, name);
