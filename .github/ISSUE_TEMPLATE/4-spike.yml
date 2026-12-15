@@ -30,6 +30,7 @@ body:
       multiple: true
       options:
         - icons
+        - wallpapers
         - themes
         - pages
         - ci
