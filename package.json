@@ -1,0 +1,9 @@
+{
+  "name": "monorise-assets",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node generate.mjs",
+    "dev": "node server.mjs"
+  }
+}
