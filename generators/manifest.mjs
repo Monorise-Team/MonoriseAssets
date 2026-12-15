@@ -5,8 +5,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { defaultThemes, products, themes, variants } from "./products.mjs";
 
-/** Rozmiary PNG w pikselach: 180 (ikona na ekranie iPhone'a), 512 (aplikacje, sklepy, obrazy podglądu). */
-export const pngSizes = [180, 512];
+/**
+ * Rozmiary PNG w pikselach: 180 (ikona na ekranie iPhone'a), 512 (aplikacje, obrazy podglądu), 1024 (ikona aplikacji
+ * na telefon w App Store i Google Play oraz źródło ikon aplikacji na komputer).
+ */
+export const pngSizes = [180, 512, 1024];
 
 /** Znaki marki Monorise: kafel ciemny, kafel jasny i sam znak. Baner z napisem nie ma PNG (zależy od czcionek). */
 export const marks = [
