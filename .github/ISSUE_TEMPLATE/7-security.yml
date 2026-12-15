@@ -10,7 +10,7 @@ body:
       value: |
         > [!WARNING]
         > **Nie używaj tego formularza do podatności, którą da się wykorzystać już teraz.** Zgłoszenie jest publiczne od chwili wysłania.
-        > Zamiast tego zgłoś ją prywatnie: [prywatne zgłoszenie podatności](https://github.com/Monorise-Team/MonoriseIcons/security/advisories/new).
+        > Zamiast tego zgłoś ją prywatnie: [prywatne zgłoszenie podatności](https://github.com/Monorise-Team/MonoriseAssets/security/advisories/new).
 
   - type: checkboxes
     id: confirm
@@ -44,6 +44,7 @@ body:
       multiple: true
       options:
         - icons
+        - wallpapers
         - themes
         - pages
         - ci
