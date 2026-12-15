@@ -1,5 +1,5 @@
 {
-  "name": "monorise-icons",
+  "name": "monorise-assets",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.5.0",
@@ -11,9 +11,11 @@
     "png": "node scripts/png.mjs",
     "build": "node generate.mjs && node scripts/png.mjs && node scripts/check.mjs --png",
     "check": "node scripts/check.mjs",
-    "dev": "node server.mjs"
+    "dev": "node server.mjs",
+    "site": "node scripts/site.mjs _site"
   },
   "devDependencies": {
-    "@resvg/resvg-js": "2.6.2"
+    "@resvg/resvg-js": "2.6.2",
+    "sharp": "0.35.6"
   }
 }
