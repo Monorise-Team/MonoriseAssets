@@ -1,0 +1,116 @@
+name: Icons
+
+# Buduje ikony (SVG, PNG, manifest i strony podglądu) przy każdej zmianie.
+# - Pull request z tego repozytorium: przebudowane pliki trafiają do niego osobnym commitem automatu.
+# - main: buduje od nowa i publikuje podgląd na GitHub Pages (https://monorise-team.github.io/MonoriseIcons/).
+# Commit automatu tokenem GITHUB_TOKEN nie uruchamia ponownie workflow, dlatego ochrona main nie wymaga kontroli.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: icons-${{ github.head_ref || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build icons
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      HUSKY: "0"
+      SAME_REPO: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          # W pull requeście gałąź zadania (nie commit scalenia), żeby dało się dopisać przebudowane pliki.
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref || '' }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build icons
+        run: pnpm build
+
+      - name: Commit rebuilt icons to the pull request
+        if: github.event_name == 'pull_request' && env.SAME_REPO == 'true'
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain -- icons pages index.html)" ]; then
+            echo "Ikony w pull requeście są aktualne." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- icons pages index.html
+          git commit -m "chore: rebuild icons"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
+          {
+            echo "Dopisano przebudowane ikony do pull requestu:"
+            echo ""
+            git show --stat --format= HEAD | sed 's/^/    /'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Require rebuilt icons in a pull request from a fork
+        if: github.event_name == 'pull_request' && env.SAME_REPO != 'true'
+        run: |
+          if [ -n "$(git status --porcelain -- icons pages index.html)" ]; then
+            git status --short -- icons pages index.html
+            echo "::error::Ikony są nieaktualne. Uruchom pnpm build i dodaj zmienione pliki do pull requestu."
+            exit 1
+          fi
+
+      - name: Warn about stale icons on main
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -n "$(git status --porcelain -- icons pages index.html)" ]; then
+            echo "::warning::Pliki ikon w repozytorium różnią się od zbudowanych. Podgląd dostaje świeże pliki; przebuduj je w następnym pull requeście (pnpm build)."
+          fi
+
+      - name: Prepare site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir _site
+          cp -R index.html pages icons _site/
+          touch _site/.nojekyll
+
+      - name: Upload site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy preview to GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
