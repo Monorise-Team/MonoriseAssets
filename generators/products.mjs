@@ -137,6 +137,18 @@ ${background}${scaled(body, foreground ? appIcon.foregroundScale : appIcon.scale
 </svg>`;
 }
 
+// Ikona powiadomień Androida: system bierze z niej tylko przezroczystość, więc to biały kafel z wyciętą literą.
+function productNotificationIcon({ id, letter }) {
+  return `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 30 68 68" fill="none" role="img" aria-label="${id}">
+  <mask id="${id}-letter" maskUnits="userSpaceOnUse" x="4" y="30" width="68" height="68">
+    <rect x="4" y="30" width="68" height="68" fill="#ffffff"/>
+    <path d="${letters[letter]}" stroke="#000000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask>
+  <rect x="8" y="34" width="60" height="60" rx="14" fill="#ffffff" mask="url(#${id}-letter)"/>
+</svg>`;
+}
+
 export function generateProducts(assetsRoot) {
   const dir = join(assetsRoot, "icons/products");
   rmSync(dir, { recursive: true, force: true });
@@ -155,6 +167,10 @@ export function generateProducts(assetsRoot) {
       writeFileSync(join(dir, pr.slug, `${name}.svg`), icon.trim() + "\n");
       count++;
     }
+    const notification = `${pr.slug}-app-notification`;
+    const icon = productNotificationIcon({ id: notification, letter: pr.letter });
+    writeFileSync(join(dir, pr.slug, `${notification}.svg`), icon.trim() + "\n");
+    count++;
   }
   return count;
 }

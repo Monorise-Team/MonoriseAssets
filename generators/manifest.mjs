@@ -11,6 +11,9 @@ import { brand, defaultThemes, products, themes, variants } from "./products.mjs
  */
 export const pngSizes = [180, 512, 1024];
 
+/** Ikona powiadomień Androida: 24 dp w największej gęstości ekranu (xxxhdpi). */
+const notificationSize = 96;
+
 /** Znaki marki Monorise: kafel ciemny, kafel jasny i sam znak. Baner z napisem nie ma PNG (zależy od czcionek). */
 export const marks = [
   { slug: "monorise", name: "Monorise" },
@@ -30,6 +33,8 @@ export function pngTargets() {
       const app = `products/${pr.slug}/${pr.slug}-${name}`;
       targets.push({ svg: `${app}.svg`, png: `png/${app}-1024.png`, size: 1024 });
     }
+    const notification = `products/${pr.slug}/${pr.slug}-app-notification`;
+    targets.push({ svg: `${notification}.svg`, png: `png/${notification}-${notificationSize}.png`, size: notificationSize });
   }
   for (const mark of marks) {
     for (const suffix of ["", "-light"]) {
@@ -61,9 +66,11 @@ export function buildManifest() {
         backgroundColor: brand[pr.slug].dd,
         icon: `products/${pr.slug}/${pr.slug}-app.svg`,
         foreground: `products/${pr.slug}/${pr.slug}-app-foreground.svg`,
+        notification: `products/${pr.slug}/${pr.slug}-app-notification.svg`,
         png: {
           icon: `png/products/${pr.slug}/${pr.slug}-app-1024.png`,
           foreground: `png/products/${pr.slug}/${pr.slug}-app-foreground-1024.png`,
+          notification: `png/products/${pr.slug}/${pr.slug}-app-notification-${notificationSize}.png`,
         },
       },
     })),
